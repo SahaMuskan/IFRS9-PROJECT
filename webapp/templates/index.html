@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFRS 9 / ECL Peer Benchmarking</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <h1>IFRS 9 / ECL Peer Benchmarking</h1>
+    <p class="sub">Upload peer banks' annual-report PDFs and get a structured, fully-cited
+       IFRS 9 / expected-credit-loss benchmarking pack — per firm and as one consolidated PDF.</p>
+  </header>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="how">
+      <li>Upload up to <b>12</b> annual-report PDFs (≤ ~300 pages each).</li>
+      <li>Each report is read locally and parsed by a deterministic, <b>rules-based</b>
+          engine — <b>no AI/LLM, nothing leaves your machine</b>.</li>
+      <li>You get a button per firm; under each firm, buttons for the five sections.</li>
+      <li>Download a single <b>consolidated PDF</b> covering every firm.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>What is generated (per firm)</h2>
+    <ul class="sections">
+      <li><span class="pill">1</span> <b>Core ECL / coverage</b> — gross, ECL allowance, net,
+          derived coverage ratio (+ product breakdown where disclosed).</li>
+      <li><span class="pill">2</span> <b>Staging</b> — Stage 1/2/3/Total: gross, ECL, net, coverage.</li>
+      <li><span class="pill">3</span> <b>Impairment movement</b> — opening → charge/release →
+          write-offs → closing, mapped to a comparable bridge.</li>
+      <li><span class="pill">4</span> <b>Model design</b> — scenarios &amp; weights, SICR,
+          30/90-DPD backstops, PMAs/overlays, climate treatment.</li>
+      <li><span class="pill">5</span> <b>Notes</b> — disclosure status (EXACT / PROXY / DERIVED /
+          NOT DISCLOSED) + confidence + caveats for every item.</li>
+    </ul>
+    <p class="guarantee">Every figure is <b>cited</b> (printed page + table/section) and shown in
+       its correct <b>unit</b> (£m / £bn / $m). Anything not found is marked
+       <b>NOT DISCLOSED</b> — never invented.</p>
+  </section>
+
+  <section class="card upload">
+    <h2>Upload reports</h2>
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data"
+          id="uform">
+      <label class="drop" id="drop">
+        <input type="file" name="pdfs" id="pdfs" accept="application/pdf" multiple hidden>
+        <span class="drop-inner">
+          <b>Choose PDFs</b> or drag &amp; drop here
+          <small id="filelist">No files selected</small>
+        </span>
+      </label>
+      <button type="submit" class="go" id="go" disabled>Generate benchmarking report →</button>
+      <p class="hint">Processing takes roughly a minute per report. You can watch progress on the
+         next screen.</p>
+    </form>
+  </section>
+  <footer class="foot">Offline · rules-based · auditable. No data is sent to any external service.</footer>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
